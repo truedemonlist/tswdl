@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <link rel="stylesheet" href="style.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>temu Demonlist</title>
+</head>
+<body>
+    <div id="top">
+        <h1>temu Demonlist</h1>
+        <button id="dl" onclick="window.location.href='../'">list</button>
+        <button id="lb">leaderboard</button>
+        <button id="dg" onclick="window.location.href='demongacha.html'">gacha</button>
+        <h3></h3>
+    </div>
+    <div id="leaderboard">
+        <h1>aredl points (pack points not included)</h1>
+    </div>
+</body>
+    <style>
+        #trenaxy, #avenuwe, #\30 l1_\., #kingmoose_yt, #mate2920, #frost3dyt, #macchstro, #rylanglukeplays, #wishigd, #sci34{
+            display: flex;
+            align-items: center;
+        }
+    </style>
+    <script>
+      users = [];
+      async function getUserPoints(user, flag) {
+        const response = await fetch(`https://api.aredl.net/v2/api/classic/profile/user/${user}`);
+        userData = await response.json();
+        userData.flag = flag;
+        console.log(Math.trunc(userData.rank.total_points * 0.1));
+        console.log (userData);
+        users.push(userData);
+        users.sort((a, b) => b.rank.total_points - a.rank.total_points);
+        leaderboard.innerHTML = "<h1>aredl points (pack points not included)</h1>";
+        users.forEach((user, index) => {
+           leaderboard.innerHTML += 
+           `<div id="${user.username}">
+           <h2>${index + 1}. ${user.username}: ${Math.trunc((user.rank.total_points - user.rank.pack_points) * 0.1)}</h2>
+           </div>`;
+        });
+      }
+      getUserPoints("t045t1");
+      getUserPoints("thetwinsgd");
+      getUserPoints("possiblypix");
+      getUserPoints("that_onemikufan");
+      getUserPoints("napyordishreal");
+      getUserPoints("crownedbored");
+    </script>
+</html>

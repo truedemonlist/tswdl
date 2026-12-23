@@ -1,0 +1,31 @@
+body {
+    background: linear-gradient(to right, yellow, blue)
+}
+
+#top {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    max-height: 10vh;
+    background-color: red;
+    font-size: clamp(0.65rem, 3.5vw, 1rem);
+
+}
+
+#top button {
+    background: linear-gradient(to right, blue, yellow);
+    width: 100px;
+    height: 50px;
+    border-radius: 10vh;
+}
+
+#demons {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+#demons > div {
+    width: 100%;
+    max-width: 640px;
+}
