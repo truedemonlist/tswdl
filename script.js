@@ -67,7 +67,6 @@ async function main() {
     oldestLevels.push(level);
   }
   oldestLevels.sort((a, b) => a.level.position - b.level.position);
-  demons.innerHTML += `<iframe width="560" height="315" src="https://www.youtube.com/embed/pDJ59qlRxEw?si=MDCw94WHYV2aguuW" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>`
   for (const level of oldestLevels) {
     const embed = level.video_url
       .replace("watch?v=", "embed/")
