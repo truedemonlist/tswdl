@@ -8,17 +8,18 @@
 </head>
 <body>
     <div id="top">
-        <h1>temu Demonlist</h1>
+        <h1>Demonlist</h1>
         <button id="dl" onclick="window.location.href='../'">list</button>
-        <button id="lb">leaderboard</button>
-        <button id="dg" onclick="window.location.href='demongacha.html'">gacha</button>
-        <h3></h3>
     </div>
     <div id="leaderboard">
-        <h1>aredl points (pack points not included)</h1>
     </div>
 </body>
     <style>
+        .users {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
     </style>
     <script>
       users = [];
@@ -30,10 +31,10 @@
         console.log (userData);
         users.push(userData);
         users.sort((a, b) => b.rank.total_points - a.rank.total_points);
-        leaderboard.innerHTML = "<h1>aredl points (pack points not included)</h1>";
+        leaderboard.innerHTML = "<h1></h1>";
         users.forEach((user, index) => {
            leaderboard.innerHTML += 
-           `<div id="${user.username}">
+           `<div id="${user.username}" class="users">
            <h2>${index + 1}. ${user.username}: ${Math.trunc((user.rank.total_points - user.rank.pack_points) * 0.1)}</h2>
            </div>`;
         });
