@@ -81,10 +81,11 @@ async function main() {
       }
       else {
     demons.innerHTML += `
-      <iframe src="${embed}" width="640" height="360" id="video${index}" loading="lazy" style="aspect-ratio: 16 / 9; max-width: 640px; width: 100%; height: auto;"></iframe>
-      <h2>${index + 1}.  ${level.level.name} (#${level.level.position})</h2>
-      <h3>achieved at: ${level.achieved_at}</h6>
-      <p>verifier: ${level.victor}</p>
+      <div id = "box">
+      <iframe src="${embed}" width="740" height="460" id="video${index}" class="vid" loading="lazy" style="aspect-ratio: 16 / 9; max-width: 640px; width: 100%; height: auto;"></iframe>
+      <h1>${index}.  ${level.level.name} (#${level.level.position})</h1>
+      <h1>first victor: ${level.victor}</h1>
+      </div>
     `;
       }
     index++;
